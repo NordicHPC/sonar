@@ -11,6 +11,12 @@ output format can most easily be be seen by diffing this file against a desired 
 
 ## Changes in v0.19.0 (on `main`)
 
+* Bug 600 - abort on panic in release builds
+* Bug 592, 589, 362 - **IMPORTANT FUNCTIONALITY.** Give sonar access to privileged data by running as
+  client under a privileged server.
+* Bug 587 - Harden NVIDIA process probing
+* Bug 581 - Improvements to API doc
+* Bug 566 - Document time series better
 * Bug 562 - Update to Rust 2024 Edition.
 * Bug 559 - Allow the Kafka proxy to perform authorization, removing the need for configuring
   Kafka with that information.
@@ -22,10 +28,14 @@ output format can most easily be be seen by diffing this file against a desired 
   self-signed certificates.
 * Bug 540 - **IMPORTANT FUNCTIONALITY.** Added the ability to exfiltrate data by HTTP POST to a REST API
   endpoint (subject to some further tweaks).
+* Bug 534 - Add a data anonymization utility to enable the easy generation of test data from real data
 * Bug 516 - **IMPORTANT FUNCTIONALITY.** Introduce `global.hostname-only` as a better way of managing
   how node names are reported, default true (differs from v0.18)
 * Bug 459 - **REMOVED FUNCTIONALITY.** Remove the half-implemented (and poorly-implemented) `cluster.domain`
   setting.
+* Add Security bug reporting.
+* Track licenses of dependencies.
+* Generate Go API spec from format spec.
 * Sundry bug fixes and tweaks.
 
 ## Changes in v0.18.4 (on `release_0_18`)
