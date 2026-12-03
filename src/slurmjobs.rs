@@ -1,6 +1,8 @@
+#![allow(clippy::collapsible_if)]
 #![allow(clippy::comparison_to_empty)]
-#![allow(clippy::vec_box)]
 #![allow(clippy::len_zero)]
+#![allow(clippy::upper_case_acronyms)] // JSON
+#![allow(clippy::vec_box)]
 
 use crate::json_tags::*;
 use crate::nodelist;

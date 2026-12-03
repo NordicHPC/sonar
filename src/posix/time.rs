@@ -1,3 +1,6 @@
+#![allow(clippy::manual_is_multiple_of)]
+#![allow(clippy::manual_range_contains)]
+
 // Miscellaneous time and date utilities that use libc to avoid pulling in Chrono.  These mostly
 // panic on errors, there should never be any except where input could plausibly come from a user.
 //

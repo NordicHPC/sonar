@@ -1,5 +1,6 @@
-#![allow(clippy::len_zero)]
 #![allow(clippy::comparison_to_empty)]
+#![allow(clippy::len_zero)]
+#![allow(clippy::upper_case_acronyms)] // JSON
 
 use crate::gpu;
 use crate::json_tags::*;

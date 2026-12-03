@@ -1,3 +1,4 @@
+#![allow(clippy::collapsible_if)]
 #![allow(clippy::comparison_to_empty)]
 #![allow(clippy::len_zero)]
 

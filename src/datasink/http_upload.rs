@@ -1,3 +1,5 @@
+#![allow(clippy::comparison_to_empty)]
+
 // Low-level HTTP upload logic.  HttpUploader is a simple back-end that will HTTP POST some data to
 // an endpoint, while handling proxies, timeouts, retries, etc.
 
