@@ -1,3 +1,5 @@
+#![allow(clippy::collapsible_if)]
+
 use crate::daemon;
 use crate::datasink::DataSink;
 use crate::systemapi::SystemAPI;

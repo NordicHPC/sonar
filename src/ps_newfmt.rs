@@ -1,4 +1,5 @@
 #![allow(clippy::comparison_to_empty)]
+#![allow(clippy::len_zero)]
 
 use crate::gpu;
 use crate::json_tags::*;

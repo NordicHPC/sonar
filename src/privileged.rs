@@ -1,3 +1,5 @@
+#![allow(clippy::manual_range_contains)]
+
 // Code to talk to the sonar runner that runs as root and performs limited lookups of privileged
 // information on our behalf.
 //
@@ -40,7 +42,7 @@ pub fn get_exe_path(pid: u32, srv: &RootServer) -> Result<String, String> {
         return Err("Bad array length".to_string());
     }
     let _pid = resp.get_u32()?;
-    Ok(resp.get_string()?)
+    resp.get_string()
 }
 
 // Each pattern can be just a substring S, a prefix substring ^S, a suffix substring S$, or an exact
@@ -179,13 +181,14 @@ pub struct Incoming {
 
 impl Incoming {
     pub fn new(size: usize) -> Incoming {
-        let mut v = Vec::<u8>::with_capacity(size);
-        v.resize(size, 0u8);
-        Incoming { v: v, ix: 0 }
+        Incoming {
+            v: vec![0u8; size],
+            ix: 0,
+        }
     }
 
     pub fn get_u8(&mut self) -> Result<u8, String> {
-        if self.ix + 1 <= self.v.len() {
+        if self.ix < self.v.len() {
             let b = self.v[self.ix];
             self.ix += 1;
             Ok(b)
@@ -240,7 +243,7 @@ impl RootServer {
         msg.v[1] = ((l >> 8) & 255) as u8;
         msg.v[2] = ((l >> 16) & 255) as u8;
         msg.v[3] = ((l >> 24) & 255) as u8;
-        self.write(&msg.v.as_slice())
+        self.write(msg.v.as_slice())
     }
 
     pub fn receive(&self) -> Result<Incoming, String> {

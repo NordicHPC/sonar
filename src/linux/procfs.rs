@@ -443,7 +443,7 @@ pub fn compute_process_information(
             // 32-bit quantity before 2038.  clock_ticks_per_sec is on the order of 100.  Ergo
             // boot_ticks and now_ticks can be represented in about 32+7=39 bits, fine for an f64.
             let now_ticks = system.get_now_in_secs_since_epoch() * ticks_per_sec;
-            let boot_ticks = boot_time as u64 * ticks_per_sec;
+            let boot_ticks = boot_time * ticks_per_sec;
 
             // start_time_ticks should be on the order of a few years, there is no risk of overflow
             // here, and in any case boot_ticks + start_time_ticks <= now_ticks, and by the above

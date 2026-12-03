@@ -1,5 +1,8 @@
+#![allow(clippy::collapsible_if)]
 #![allow(clippy::comparison_to_empty)]
 #![allow(clippy::len_zero)]
+#![allow(clippy::manual_range_contains)]
+#![allow(clippy::single_match)]
 
 // TODO in this file, all marked:
 //
@@ -1067,9 +1070,7 @@ fn parse_config(config_file: &str) -> Result<Ini, String> {
                 }
                 "env-patterns" => {
                     ini.sample.env_patterns = parse_strings(&value)?;
-                    if let Err(e) = privileged::check_env_var_patterns(&ini.sample.env_patterns) {
-                        return Err(e);
-                    }
+                    privileged::check_env_var_patterns(&ini.sample.env_patterns)?;
                 }
                 _ => return Err(format!("Invalid [sample]/[ps] setting name `{name}`")),
             },

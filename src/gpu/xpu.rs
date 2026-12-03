@@ -1,3 +1,5 @@
+#![allow(clippy::comparison_to_empty)]
+
 use crate::gpu::{self, xpu_smi};
 use crate::ps;
 use crate::types::{Pid, Uid};
@@ -207,13 +209,13 @@ fn get_card_uuid(xpu: &XpuGPU, dev: u32) -> String {
         } else {
             format!(
                 "{}/{}/{}",
-                &xpu.hostname,
+                xpu.hostname,
                 xpu.boot_time,
                 cstrdup(&infobuf.bus_addr)
             )
         }
     } else {
         // Fall back to using the device number as the bus address
-        format!("{}/{}/xpu#{dev}", &xpu.hostname, xpu.boot_time)
+        format!("{}/{}/xpu#{dev}", xpu.hostname, xpu.boot_time)
     }
 }

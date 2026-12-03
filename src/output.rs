@@ -1,5 +1,5 @@
-#![allow(clippy::len_zero)]
 #![allow(clippy::comparison_to_empty)]
+#![allow(clippy::len_zero)]
 
 // Define a nested data structure of arrays, objects, and scalar values that can subsequently be
 // serialized, currently only as JSON.  Adding eg a compact binary serialization form would be very

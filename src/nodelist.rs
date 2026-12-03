@@ -1,3 +1,5 @@
+#![allow(clippy::manual_range_contains)]
+
 use crate::output;
 
 // Parse a nodelist and render it into an output object as an array of strings.

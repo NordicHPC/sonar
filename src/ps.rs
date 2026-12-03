@@ -1,4 +1,6 @@
+#![allow(clippy::collapsible_if)]
 #![allow(clippy::len_zero)]
+#![allow(clippy::upper_case_acronyms)] // JSON
 #![allow(dead_code)]
 
 use crate::gpu;

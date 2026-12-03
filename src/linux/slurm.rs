@@ -1,3 +1,5 @@
+#![allow(clippy::collapsible_if)]
+
 use crate::linux::procfs;
 use crate::types::{JobID, Pid};
 

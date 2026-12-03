@@ -1,3 +1,5 @@
+#![allow(clippy::single_match)]
+
 use crate::daemon::Operation;
 use crate::datasink::DataSink;
 use crate::posix::time;

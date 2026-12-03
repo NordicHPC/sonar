@@ -1,3 +1,4 @@
+#![allow(clippy::collapsible_if)]
 #![allow(clippy::comparison_to_empty)]
 
 use crate::gpu::{self, amd_smi};
@@ -209,7 +210,7 @@ fn get_card_uuid(amd: &AmdGPU, dev: u32) -> String {
     if unsafe { amd_smi::amdml_device_get_card_info(dev, &mut infobuf) } == 0 {
         get_card_uuid_from_info(amd, &infobuf)
     } else {
-        format!("{}/{}/amd#{dev}", &amd.hostname, amd.boot_time)
+        format!("{}/{}/amd#{dev}", amd.hostname, amd.boot_time)
     }
 }
 
@@ -227,7 +228,7 @@ fn get_card_uuid_from_info(amd: &AmdGPU, infobuf: &amd_smi::amdml_card_info_t) -
     } else {
         format!(
             "{}/{}/{}",
-            &amd.hostname,
+            amd.hostname,
             amd.boot_time,
             cstrdup(&infobuf.bus_addr)
         )
